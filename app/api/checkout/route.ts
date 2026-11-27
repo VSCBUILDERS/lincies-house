@@ -3,6 +3,7 @@ import { getSiteUrl } from "../../lib/supabase/config";
 import { getStripe } from "../../lib/stripe";
 
 const PROMO_DISCOUNTS: Record<string, number> = {
+  LINCIES248: 24800,
   LINCIES100: 10000,
   LINCIES50: 5000,
 };
