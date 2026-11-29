@@ -3,11 +3,57 @@ import Link from "next/link";
 import { stayListings } from "./stayData";
 
 export const metadata: Metadata = {
-  title: "Stay With Lincies House | Airbnb Homes in Los Angeles",
-  description: "Explore Lincies House Airbnb stays with curated galleries, highlights, reviews and booking links.",
+  title: "Stays | Furnished Vacation & Monthly Homes in Los Angeles | Lincies House",
+  description: "Find furnished Los Angeles homes for vacations, family visits, business travel, relocation and stays of 30 days or longer.",
 };
 
 export default function StaysPage() {
+  const listingPriority = new Map([
+    ["rosemead-ev-home-private-rooms", 0],
+    ["pink-cute-house", 1],
+    ["rosemead-house-private-rooms", 2],
+    ["monterey-park-house-private-rooms", 3],
+    ["monterey-park-front-back-houses", 4],
+    ["dallas-spacious-4br-home", 5],
+    ["plano-spacious-4br-home", 6],
+  ]);
+  const orderedListings = [...stayListings].sort((a, b) => {
+    const aPriority = listingPriority.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
+    const bPriority = listingPriority.get(b.slug) ?? Number.MAX_SAFE_INTEGER;
+    return aPriority - bPriority;
+  });
+  const houseCards = orderedListings.flatMap((listing) => {
+    const options = listing.airbnbOptions?.filter((option) => option.kind === "House") ?? [];
+    if (options.length === 0) {
+      return [{
+        key: listing.slug,
+        title: listing.title,
+        image: listing.images[0],
+        description: listing.description,
+        location: listing.location,
+        href: `/stays/${listing.slug}`,
+      }];
+    }
+    return options.map((option, index) => ({
+      key: `${listing.slug}-house-${index}`,
+      title: option.title,
+      image: option.image,
+      description: option.meta,
+      location: listing.location,
+      href: `/stays/${listing.slug}#house-options`,
+    }));
+  });
+  const roomCards = orderedListings.flatMap((listing) =>
+    (listing.airbnbOptions?.filter((option) => option.kind === "Room") ?? []).map((option, index) => ({
+      key: `${listing.slug}-room-${index}`,
+      title: option.title,
+      image: option.image,
+      description: option.meta,
+      location: listing.location,
+      href: `/stays/${listing.slug}#room-options`,
+    })),
+  );
+
   return (
     <main className="stays-page">
       <nav className="stays-nav">
@@ -16,36 +62,99 @@ export default function StaysPage() {
         </Link>
         <div>
           <Link href="/">Course Home</Link>
-          <Link href="https://www.airbnb.com/hosting/listings" target="_blank" rel="noreferrer">View All Homes</Link>
+          <Link href="#available-homes">All Stays</Link>
           <Link href="/#contact">Contact</Link>
         </div>
       </nav>
 
       <section className="stays-hero-index">
-        <div className="kicker">Stay With Lincies House</div>
-        <h1>Beautiful homes thoughtfully hosted across Los Angeles.</h1>
+        <div className="kicker">Lincies House Stays</div>
+        <h1>Find Your Stay</h1>
         <p>
-          Explore a curated look at Lincies House stays. Each listing includes a short gallery,
-          guest-friendly highlights, review snippets and direct links to book or contact us for longer stays.
+          Furnished homes for vacations, family visits, business travel and extended stays in Los Angeles.
+          Choose the stay that fits your trip, then explore available homes below.
         </p>
       </section>
 
-      <section className="stays-card-grid">
-        {stayListings.map((listing) => (
-          <Link className="stays-card" href={`/stays/${listing.slug}`} key={listing.slug}>
-            <img src={listing.images[0]} alt={listing.title} />
-            <div>
-              <span>{listing.location}</span>
-              <h2>{listing.title}</h2>
-              <p>{listing.description}</p>
-              {listing.reviews.length > 0 && (
-                <blockquote className="stays-card-review">“{listing.reviews[0]}”</blockquote>
-              )}
-              <b>View Home →</b>
-            </div>
-          </Link>
-        ))}
+      <section className="stay-type-grid" aria-label="Choose a stay type">
+        <div className="stay-type-card vacation-stay-card">
+          <span>Short stays</span>
+          <h2>Vacation &amp; Family Stays</h2>
+          <p>Comfortable furnished homes for getaways, family visits and group trips.</p>
+          <div className="stay-property-options" aria-label="Vacation and family stay property type">
+            <a className="stay-property-option house-property-option" href="#house-stays">
+              <small>Entire place</small>
+              <strong>House</strong>
+              <i>Browse houses →</i>
+            </a>
+            <a className="stay-property-option room-property-option" href="#room-stays">
+              <small>Private stay</small>
+              <strong>Room</strong>
+              <i>Browse rooms →</i>
+            </a>
+          </div>
+        </div>
+        <div className="stay-type-card monthly-stay-card">
+          <span>30+ day stays</span>
+          <h2>Monthly Furnished Stays</h2>
+          <p>Flexible furnished housing for business travel, relocation, healthcare and extended visits.</p>
+          <div className="stay-property-options" aria-label="Monthly furnished stay property type">
+            <a className="stay-property-option house-property-option" href="#house-stays">
+              <small>Entire place</small>
+              <strong>House</strong>
+              <i>Browse houses →</i>
+            </a>
+            <a className="stay-property-option room-property-option" href="#room-stays">
+              <small>Private stay</small>
+              <strong>Room</strong>
+              <i>Browse rooms →</i>
+            </a>
+          </div>
+        </div>
       </section>
+
+      <div className="stays-inventory" id="available-homes">
+        <section className="stays-listing-section stays-filter-section" id="house-stays">
+          <div className="stays-listing-heading">
+            <div className="kicker">Entire Places</div>
+            <h2>Available Houses</h2>
+            <p>Choose a furnished house, guesthouse or private studio.</p>
+          </div>
+          <div className="stays-card-grid">
+            {houseCards.map((card) => (
+              <Link className="stays-card" href={card.href} key={card.key}>
+                <img src={card.image} alt={card.title} />
+                <div>
+                  <span>{card.location}</span>
+                  <h2>{card.title}</h2>
+                  <p>{card.description}</p>
+                  <b>View House →</b>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="stays-listing-section stays-filter-section" id="room-stays">
+          <div className="stays-listing-heading">
+            <div className="kicker">Private Stays</div>
+            <h2>Available Rooms</h2>
+            <p>Choose a private room, then open the matching property for its verified Airbnb link.</p>
+          </div>
+          <div className="stays-card-grid">
+            {roomCards.map((card) => (
+              <Link className="stays-card" href={card.href} key={card.key}>
+                <img src={card.image} alt={card.title} />
+                <div>
+                  <span>{card.location}</span>
+                  <h2>{card.title}</h2>
+                  <p>{card.description}</p>
+                  <b>View Room →</b>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

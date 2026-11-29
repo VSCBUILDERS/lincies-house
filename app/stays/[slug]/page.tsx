@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: StayPageProps): Promise<Metad
   const listing = getStayListing(slug);
   if (!listing) return { title: "Home not found | Lincies House" };
   return {
-    title: `${listing.title} | Stay With Lincies House`,
+    title: `${listing.title} | Lincies House Stays`,
     description: listing.description,
     openGraph: {
-      title: `${listing.title} | Stay With Lincies House`,
+      title: `${listing.title} | Lincies House Stays`,
       description: listing.description,
       images: [{ url: listing.images[0], width: 1200, height: 900, alt: listing.title }],
     },
@@ -40,6 +40,8 @@ export default async function StayDetailPage({ params }: StayPageProps) {
     ["📶", listing.wifi],
     ["🔑", listing.checkIn],
   ];
+  const houseOptions = listing.airbnbOptions?.filter((option) => option.kind === "House") ?? [];
+  const roomOptions = listing.airbnbOptions?.filter((option) => option.kind === "Room") ?? [];
 
   return (
     <main className="stay-detail-page">
@@ -48,7 +50,7 @@ export default async function StayDetailPage({ params }: StayPageProps) {
           <img src="/assets/lincies-house-logo-transparent.png" alt="Lincies House" />
         </Link>
         <div>
-          <Link href="https://www.airbnb.com/hosting/listings" target="_blank" rel="noreferrer">View All Homes</Link>
+          <Link href="/stays">All Stays</Link>
           <Link href="/#contact">Contact</Link>
         </div>
       </nav>
@@ -65,15 +67,63 @@ export default async function StayDetailPage({ params }: StayPageProps) {
 
         <div className="stay-title-block">
           <div>
-            <div className="kicker">Stay With Lincies House</div>
+            <div className="kicker">Lincies House Stays</div>
             <h1>{listing.title}</h1>
-            <p className="stay-location">📍 {listing.location}</p>
+            <p className="stay-location">Location: {listing.location}</p>
             <p>{listing.description}</p>
           </div>
           <a className="stay-airbnb-pill" href={listing.bookUrl} target="_blank" rel="noreferrer">
             Book on Airbnb →
           </a>
         </div>
+
+        {listing.airbnbOptions && listing.airbnbOptions.length > 0 && (
+          <section className="stay-info-section stay-booking-options" id="stay-options">
+            <div className="stay-section-head">
+              <div>
+                <div className="kicker">Verified on Airbnb</div>
+                <h2>Choose your stay</h2>
+                <p>Each option opens the matching public Airbnb listing so guests can verify the property and booking details.</p>
+              </div>
+            </div>
+            <nav className="stay-option-switch" aria-label="Choose house or room">
+              {houseOptions.length > 0 && <a href="#house-options">Entire House</a>}
+              {roomOptions.length > 0 && <a href="#room-options">Private Rooms</a>}
+            </nav>
+            {houseOptions.length > 0 && <div className="stay-booking-option-group" id="house-options">
+              <h3>Entire House</h3>
+              <div className="stay-booking-option-grid">
+                {houseOptions.map((option) => (
+                  <a className="stay-booking-option-card" href={option.url} target="_blank" rel="noreferrer" key={option.url}>
+                    <img src={option.image} alt={`${option.title} on Airbnb`} />
+                    <div>
+                      <span>{option.kind}</span>
+                      <h3>{option.title}</h3>
+                      <p>{option.meta}</p>
+                      <b>View public Airbnb listing →</b>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>}
+            {roomOptions.length > 0 && <div className="stay-booking-option-group" id="room-options">
+              <h3>Private Rooms</h3>
+              <div className="stay-booking-option-grid">
+                {roomOptions.map((option) => (
+                  <a className="stay-booking-option-card" href={option.url} target="_blank" rel="noreferrer" key={option.url}>
+                    <img src={option.image} alt={`${option.title} on Airbnb`} />
+                    <div>
+                      <span>{option.kind}</span>
+                      <h3>{option.title}</h3>
+                      <p>{option.meta}</p>
+                      <b>View public Airbnb listing →</b>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>}
+          </section>
+        )}
 
         <section className="stay-info-section">
           <h2>Quick Highlights</h2>
@@ -148,7 +198,7 @@ export default async function StayDetailPage({ params }: StayPageProps) {
           </div>
           <div className="stay-cta-actions">
             <a className="btn primary" href={listing.bookUrl} target="_blank" rel="noreferrer">Book on Airbnb →</a>
-            <Link className="btn secondary" href="https://www.airbnb.com/hosting/listings" target="_blank" rel="noreferrer">View All Homes</Link>
+            <Link className="btn secondary" href="/stays">View All Stays</Link>
             <Link className="btn secondary" href="/#contact">Contact us for Longer Stay</Link>
           </div>
         </section>
