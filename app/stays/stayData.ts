@@ -156,8 +156,8 @@ export const stayListings: StayListing[] = [
   },
   {
     slug: "new-listing-world-cup-6brs",
-    title: "New listing 20% off for World Cup 6Brs near DTLA",
-    shortTitle: "World Cup 6BRs",
+    title: "Spacious 6BR Home Near Downtown Los Angeles",
+    shortTitle: "6BR Home Near Downtown LA",
     location: "Los Angeles, California",
     description: "A thoughtfully designed stay near Downtown LA, perfect for families, business travelers and longer stays.",
     bookUrl: airbnbLinks.worldCup,
