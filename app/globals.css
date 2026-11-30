@@ -343,7 +343,7 @@ html{scroll-padding-top:150px}
 .nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.login-cta{border:1px solid #1e5b96;color:#1e5b96;background:#fff;padding:11px 16px;border-radius:999px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px rgba(30,91,150,.08)}.login-cta:hover{background:#eef6ff}
 #toolkit,#faq{scroll-margin-top:170px!important}
 @media(max-width:1250px){.nav{gap:16px!important}.navlinks{gap:14px!important;flex:1 1 auto;justify-content:center}.navlinks a{font-size:14px!important;white-space:nowrap}.nav .cta{padding:12px 18px!important;white-space:nowrap}.script-logo{width:150px!important}}
-@media(max-width:1120px){.navlinks{display:none!important}.mobile-menu{display:inline-flex}.nav{justify-content:space-between!important}.script-logo{width:132px!important}}
+@media(max-width:1120px){.navlinks{display:none!important}.nav{justify-content:space-between!important;flex-wrap:wrap}.script-logo{width:132px!important}.mobile-menu{display:flex;order:3;width:100%;align-items:center;justify-content:center;gap:10px;padding-top:8px;border-top:1px solid rgba(30,91,150,.13)}.mobile-menu a{min-width:82px;text-align:center;text-decoration:none;color:#1e5b96;background:#fff;border:1px solid #d8e7f7;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:900;box-shadow:0 6px 16px rgba(30,91,150,.07)}}
 
 /* Phone nav + chapter photo crop fix */
 @media(max-width:700px){
@@ -353,8 +353,8 @@ html{scroll-padding-top:150px}
   .login-cta,.nav .cta{font-size:12.5px!important;line-height:1!important;padding:9px 11px!important;border-radius:999px!important;box-shadow:0 8px 18px rgba(33,24,12,.10)!important;letter-spacing:-.01em!important}
   .nav .cta{max-width:138px!important;white-space:nowrap!important}
   .login-cta{max-width:78px!important;justify-content:center!important}
-  html{scroll-padding-top:74px!important}
-  #course,#toolkit,#faq,#about,#pricing,#contact{scroll-margin-top:86px!important}
+  html{scroll-padding-top:118px!important}
+  #course,#toolkit,#faq,#about,#pricing,#contact{scroll-margin-top:126px!important}
   .module-photo{height:250px!important;background-position:center 14%!important;background-size:cover!important}
   .module-1 .module-photo{background-position:center 22%!important}
   .module-2 .module-photo,.module-4 .module-photo,.module-5 .module-photo{background-position:center 8%!important}
