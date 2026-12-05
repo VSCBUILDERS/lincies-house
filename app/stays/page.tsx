@@ -10,13 +10,14 @@ export const metadata: Metadata = {
 export default function StaysPage() {
   const listingPriority = new Map([
     ["el-sereno-2br-home", 0],
-    ["rosemead-ev-home-private-rooms", 1],
-    ["pink-cute-house", 2],
-    ["rosemead-house-private-rooms", 3],
-    ["monterey-park-house-private-rooms", 4],
-    ["monterey-park-front-back-houses", 5],
-    ["dallas-spacious-4br-home", 6],
-    ["plano-spacious-4br-home", 7],
+    ["west-covina-4br-home", 1],
+    ["rosemead-ev-home-private-rooms", 2],
+    ["pink-cute-house", 3],
+    ["rosemead-house-private-rooms", 4],
+    ["monterey-park-house-private-rooms", 5],
+    ["monterey-park-front-back-houses", 6],
+    ["dallas-spacious-4br-home", 7],
+    ["plano-spacious-4br-home", 8],
   ]);
   const orderedListings = [...stayListings].sort((a, b) => {
     const aPriority = listingPriority.get(a.slug) ?? Number.MAX_SAFE_INTEGER;

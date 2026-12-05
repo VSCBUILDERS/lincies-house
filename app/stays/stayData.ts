@@ -59,6 +59,7 @@ const airbnbLinks = {
   walnutGroveQueenKitchen: "https://www.airbnb.com/rooms/1639497499054825547",
   walnutGroveQueenParking: "https://www.airbnb.com/rooms/1614276268652381671",
   elSereno2BR: "https://www.airbnb.com/rooms/1833130071401252280",
+  westCovina4BR: "https://www.airbnb.com/rooms/936370192187036046",
 };
 
 function stayImages(slug: string) {
@@ -66,6 +67,37 @@ function stayImages(slug: string) {
 }
 
 export const stayListings: StayListing[] = [
+  {
+    slug: "west-covina-4br-home",
+    title: "West Covina 4BR | 2 Living Rooms & Backyard",
+    shortTitle: "West Covina 4BR Home",
+    location: "West Covina, California",
+    description: "A spacious four-bedroom, two-bath entire home with two living rooms, an equipped kitchen, laundry, backyard and free parking for family trips and monthly stays.",
+    bookUrl: airbnbLinks.westCovina4BR,
+    reviewUrl: airbnbLinks.westCovina4BR,
+    type: "Entire Home",
+    sleeps: "Up to 8 Guests",
+    bedrooms: "4 Bedrooms · 4 Beds",
+    bathrooms: "2 Bathrooms",
+    parking: "Free Parking",
+    wifi: "WiFi",
+    checkIn: "Self Check-In",
+    images: stayImages("west-covina-4br-home"),
+    love: [
+      "Private entire home with four bedrooms and four beds",
+      "Two separate living rooms with space for families and groups",
+      "Full kitchen, in-home washer and free dryer",
+      "Private backyard with outdoor seating and BBQ grill",
+      "Free on-site parking, WiFi, central heating and air conditioning",
+    ],
+    reviews: [],
+    locationHighlights: [
+      "West Covina in the San Gabriel Valley",
+      "Near Asian markets, coffee, restaurants and everyday essentials",
+      "Convenient for Walmart, Target and Costco",
+      "Good base for family visits, work assignments and extended stays",
+    ],
+  },
   {
     slug: "el-sereno-2br-home",
     title: "El Sereno 2BR/2BA | USC Keck & Cal State LA",
